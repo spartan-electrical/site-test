@@ -12,13 +12,14 @@
   /* cover the whole screen with the 16:9 video, cropping the edges */
   #player {
     position: absolute; top: 50%; left: 50%;
-    width: max(100vw, 177.78vh); height: max(100vh, 56.25vw);
+    /* video is 4:3 inside a 16:9 player, so oversize it until the 4:3 picture covers the screen */
+    width: max(177.78vh, 133.33vw); height: max(100vh, 75vw);
     transform: translate(-50%, -50%);
   }
   #enter {
     position: fixed; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 18px;
-    background: rgba(0,0,0,.55); color: #fff; cursor: pointer;
+    background: radial-gradient(circle at center, #2a2a2a 0%, #0b0b0b 70%); color: #fff; cursor: pointer;
     font-family: Impact, "Arial Black", sans-serif; text-align: center;
     -webkit-tap-highlight-color: transparent; user-select: none;
   }
